@@ -1,5 +1,6 @@
 import std/[asyncdispatch, strutils, times, math, random]
 import config, circuit_breaker, pacing, telemetry
+import src/valoridle/worker
 
 type
   Supervisor* = ref object
@@ -51,7 +52,10 @@ proc superviseAccount*(acc: AccountConfig, tAcc: AccountTelemetry, cb: CircuitBr
   ## Rotina de supervisão com Auto-Recovery estilo Erlang (Worker Supervisor)
   while true:
     try:
-      await runAccountLoop(acc, tAcc, cb)
+      if acc.id.toLowerAscii.contains("valor") or acc.name.toLowerAscii.contains("valor") or acc.credentials.origin.toLowerAscii.contains("valor"):
+        await runValorIdleAccountLoop(acc, tAcc, cb)
+      else:
+        await runAccountLoop(acc, tAcc, cb)
     except CatchableError as e:
       tAcc.restarts.inc()
       cb.recordFailure()

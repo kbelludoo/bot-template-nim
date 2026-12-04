@@ -1,14 +1,20 @@
-# Binaries
-bot-template-linux-nim
+nimcache/
 *.exe
 *.o
-*.a
-nimcache/
+rounds/*/critic_bundle/
 
-# Config secrets
-accounts.json
-config.json
-
-tmp/
-*.tmp
-
+# --- scratch / sensíveis ---
+vps/save_code.txt
+save_code.txt
+*.vi2
+vps/chrome-profile/
+valor_inspect/
+*.py
+!tests/*.py
+find_*.js
+test_*.js
+test_*.exe
+bot-template-linux-nim
+blind_review/
+tmp_test_profile/
+user_save*.json

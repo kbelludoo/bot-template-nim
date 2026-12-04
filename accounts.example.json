@@ -1,5 +1,26 @@
 [
   {
+    "id": "bot-valoridle-nim",
+    "name": "Valor Idle Autonomous Bot",
+    "enabled": true,
+    "credentials": {
+      "email": "vps-bot@valoridle.com.br",
+      "password": "",
+      "origin": "https://valoridle.com.br/"
+    },
+    "settings": {
+      "huntTarget": "world-auto",
+      "autoHunt": true,
+      "autoSell": true,
+      "autoHeal": true,
+      "autoUpgrade": true,
+      "autoDaily": true,
+      "autoChests": true,
+      "autoParty": true,
+      "killRate": 1.0
+    }
+  },
+  {
     "id": "bot-baiak-nim",
     "name": "Baiak Idle MMORPG",
     "enabled": true,

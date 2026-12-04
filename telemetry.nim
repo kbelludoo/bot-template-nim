@@ -17,6 +17,7 @@ type
     exp*: int64
     status*: string
     currentArea*: string
+    currentSeal*: string
     lastHeartbeat*: float
     restarts*: int
     logs*: seq[string]
@@ -126,6 +127,7 @@ proc toJson*(s: TelemetryState): JsonNode =
       "currentArea": a.currentArea,
       "last_heartbeat": a.lastHeartbeat,
       "restarts": a.restarts,
+      "current_seal": a.currentSeal,
       "logs": a.logs
     })
 

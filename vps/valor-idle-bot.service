@@ -1,0 +1,18 @@
+[Unit]
+Description=Valor Idle Bot 24/7 Engine (Nim Native Zero-GC)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/bot-template-nim
+ExecStart=/root/bot-template-nim/valor-idle-bot --config accounts.json
+Restart=always
+RestartSec=5s
+LimitNOFILE=65535
+MemoryMax=128M
+
+Environment=PORT=3099
+
+[Install]
+WantedBy=multi-user.target
