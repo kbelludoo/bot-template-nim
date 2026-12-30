@@ -55,3 +55,15 @@ nim c --mm:orc -d:release main.nim
 # 2. Compilar binário estático para Linux x86_64 via Zig
 nim c --os:linux --cpu:amd64 --gcc.exe:zigcc-linux-gnu.bat --gcc.linkerexe:zigcc-linux-gnu.bat -d:ssl -d:release -o:bot-template-linux-nim main.nim
 ```
+
+## Mini IA especialista neste programa
+
+Este programa tem uma mini IA dentro dele (`src/mini_ia.nim`), especialista somente nele: nao conversa, nao sabe do mundo e nao muda nenhuma regra do programa. Ela le medidas internas e ajusta o timeout do cliente HTTP resiliente. Este e o molde: os bots herdam este padrao (medidas internas -> ajuste com limite -> aprendizado), trocando entradas, saida e limites pelos do proprio programa, dentro do limite 3000..30000 ms (padrao 10000 sem dados, comportamento atual preservado). Pesos ternarios -1/0/+1 (1,58 bit, empacotados 5 por byte), inferencia por soma/subtracao e aprendizado com o resultado do ajuste (`registrarResultado`). Teste: `nim c --mm:orc -d:release -r testar_mini_ia.nim`.
+
+**Log da mini IA:** cada aprendizado anexa uma linha legível em
+`mini_ia.log` (caminho parametrizável em `novaMiniIa*(caminhoLog)`):
+`ts=<epoch> entradas=<csv> ajuste=<saida> resultado=bom|ruim pesos=<hex ternário>`.
+Ao abrir, a mini IA relê o log e retoma os pesos da última linha
+válida, sem perder o que coletou; apagar o arquivo zera o aprendizado.
+Este é o molde: os bots herdam este formato de log, trocando só
+entradas, ajuste e limites pelos do próprio programa.
