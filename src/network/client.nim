@@ -1,5 +1,6 @@
 import std/[httpclient, asyncdispatch, strutils, uri]
 import ../engine/stealth
+import ../mini_ia
 
 type
   ResilientClient* = ref object
@@ -14,7 +15,8 @@ proc newResilientClient*(proxyUrl: string = ""): ResilientClient =
     stealth: newStealthEngine(),
     proxyUrl: proxyUrl
   )
-  result.client.timeout = 10_000
+  # Mini IA do molde ajusta o timeout HTTP (sem dados: 10s, como antes).
+  result.client.timeout = novaMiniIaTemplate().timeoutHttpMs(MedidasTemplate())
   result.stealth.applyBrowserHeaders(result.client)
 
 proc get*(c: ResilientClient, url: string): Future[string] {.async.} =

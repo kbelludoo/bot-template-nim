@@ -3,7 +3,7 @@ nimcache/
 *.o
 rounds/*/critic_bundle/
 
-# --- scratch / sensíveis ---
+# --- scratch / sensÃ­veis ---
 vps/save_code.txt
 save_code.txt
 *.vi2
@@ -18,3 +18,4 @@ bot-template-linux-nim
 blind_review/
 tmp_test_profile/
 user_save*.json
+mini_ia.log
