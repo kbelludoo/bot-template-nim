@@ -67,3 +67,5 @@ Ao abrir, a mini IA relê o log e retoma os pesos da última linha
 válida, sem perder o que coletou; apagar o arquivo zera o aprendizado.
 Este é o molde: os bots herdam este formato de log, trocando só
 entradas, ajuste e limites pelos do próprio programa.
+
+**Aprendizado no loop (molde):** em `src/network/client.nim` a instancia e persistente no cliente, as medidas sao reais (erros/respostas ok recentes com decaimento, ultima latencia, requisicoes em voo) e cada `get`/`post` fecha o ciclo com `registrarResultado`: resposta 2xx = `bom`, status nao-2xx ou excecao = `ruim`, com o mesmo vetor usado para ajustar o timeout daquela requisicao. Os bots herdam este padrao: instancia persistente no dono do loop (nunca nova a cada ciclo), medidas reais antes do ajuste, resultado real depois com o mesmo vetor, base preservada sem dados e falha de log sem derrubar o programa.
